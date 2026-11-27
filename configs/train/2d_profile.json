@@ -15,6 +15,7 @@
   "batch_size": 2,
   "global_every": 2,
   "n_slices": 64,
+  "rope_frame":"body",
   "zero_on": {
     "Mach": [
       "airfoil"

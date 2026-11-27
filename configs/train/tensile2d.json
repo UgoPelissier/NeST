@@ -5,7 +5,7 @@
   "out": "runs/tensile2d",
   "targets": ["U1", "U2", "sig11", "sig22", "sig12"],
   "scalars": ["P", "p1", "p2", "p3", "p4", "p5"],
-  "scalar_cond": "concat",
+  "scalar_cond": "both",
   "out_scalars": {
     "max_von_mises": {"of": "von_mises"},
     "max_U2_top": {"of": "U2", "on": ["loaded"]},

@@ -36,6 +36,15 @@ In every benchmark the **mesh geometry changes from sample to sample**, and so
 does the number of nodes. A model must therefore work on arbitrary meshes, not
 on a fixed grid.
 
+## Results
+
+PLAID benchmark leaderboards, as of November 2026:
+
+| Dataset | total_error | Rank | Config |
+|---|---|---|---|
+| 2D_profile | 0.0148 | 4 / 30 | `configs/train/2d_profile.json` |
+| Tensile2d | 0.002 | 8 / 30 | `configs/train/tensile2d.json` |
+
 ### Datasets supported
 
 | Dataset | Physics | Inputs | Outputs scored | Splits used |
