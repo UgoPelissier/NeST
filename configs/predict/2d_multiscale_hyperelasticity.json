@@ -1,0 +1,9 @@
+{
+  "_comment": "Scores the 2D_Multiscale_Hyperelasticity model on its validation split (the 7 fields and effective_energy, total_error as in the PLAID benchmarks). Run: python -m nest.inference.predict --config configs/predict/2d_multiscale_hyperelasticity.json",
+  "ckpt": "runs/2d_mshe/best.pt",
+  "data": "data/2d_mshe/valid",
+  "out": "predictions/2d_mshe_valid",
+  "write_vtu": false,
+  "amp": "none",
+  "device": null
+}

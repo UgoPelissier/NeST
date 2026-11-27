@@ -1,0 +1,7 @@
+{
+  "_comment": "Scores the best 2D_profile checkpoint on the validation split. For the test split (no ground truth): --data data/2d_profile/test --out predictions/2d_profile_test.",
+  "ckpt": "runs/2d_profile/best.pt",
+  "data": "data/2d_profile/valid",
+  "out": "predictions/2d_profile_valid",
+  "write_vtu": true
+}

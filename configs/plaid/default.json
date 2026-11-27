@@ -1,0 +1,17 @@
+{
+  "_comment": "Every PLAID conversion option with its default value (required options get an example). Copy this file, keep the keys you change, and run: python -m nest.preprocessing.plaid_dataset --config my_config.json",
+  "src": "dataset/2D_profile",
+  "dst": "data/2d_profile",
+  "val_fraction": 0.1,
+  "seed": 0,
+  "train_split": "train",
+  "test_splits": [
+    "test"
+  ],
+  "bc_node_types": null,
+  "free_node_type": null,
+  "wall": "Airfoil",
+  "no_arclength": false,
+  "macro_displacement": null,
+  "workers": null
+}

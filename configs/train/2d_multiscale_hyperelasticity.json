@@ -1,0 +1,23 @@
+{
+  "_comment": "PLAID 2D_Multiscale_Hyperelasticity (inputs: geometry + C11, C12, C22 -> u1, u2, P11, P12, P22, P21, psi and the scalar effective_energy), converted by configs/plaid/2d_multiscale_hyperelasticity.json into data/2d_mshe/{train,valid,DOE_test}. u1, u2 are learned as their periodic fluctuation (the conversion's baseline L X is added back). effective_energy is not an exact reduction of the fields (it differs from the P1 integral of psi by ~2%), so a pooling head predicts it directly.",
+  "train": "data/2d_mshe/train",
+  "val": "data/2d_mshe/valid",
+  "out": "runs/2d_mshe",
+  "targets": ["u1", "u2", "P11", "P12", "P22", "P21", "psi"],
+  "scalars": ["C11", "C12", "C22"],
+  "scalar_cond": "both",
+  "head_scalars": ["effective_energy"],
+  "head_loss_weight": 1.0,
+  "dim": 256,
+  "depth": 8,
+  "n_heads": 8,
+  "batch_size": 2,
+  "global_every": 2,
+  "n_slices": 64,
+  "lr": 0.0005,
+  "warmup_steps": 500,
+  "epochs": 500,
+  "ema": 0.999,
+  "amp": "bf16",
+  "val_vtu_every": 25
+}

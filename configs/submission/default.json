@@ -1,0 +1,11 @@
+{
+  "_comment": "Every submission option with its default value (required options get an example). Copy this file, keep the keys you change, and run: python -m nest.inference.submission --config my_config.json",
+  "ckpt": "runs/2d_profile/best.pt",
+  "data": "data/2d_profile/test",
+  "out": "submissions/2d_profile_test.pkl",
+  "fields": null,
+  "scalars": null,
+  "expect": null,
+  "amp": "none",
+  "device": null
+}

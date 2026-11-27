@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nest"
+version = "0.1.0"
+description = "NeST (Neighbor Slice Transformer): a mesh transformer predicting the fields of steady simulations, for the PLAID benchmarks"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "torch>=1.12",
+]
+
+[project.optional-dependencies]
+# Conversion of the raw PLAID datasets (preprocessing/plaid_dataset.py).
+plaid = ["pyarrow", "pyyaml", "huggingface_hub"]
+# .vtu export (predict --write_vtu, training snapshots) and learning curves.
+viz = ["meshio", "matplotlib"]
+# Everything the test suite imports.
+test = ["pytest", "pyarrow", "pyyaml", "meshio", "matplotlib"]
+dev = ["nest[test]", "ruff==0.17.6"]
+
+[tool.setuptools.packages.find]
+include = ["nest*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+# Bugs only (syntax errors, pyflakes, bugbear): the code uses %-formatting
+# and its own layout, which style rules would flag everywhere.
+select = ["E9", "F", "B"]
+# zip() without strict=: every zip in the code pairs sequences of equal length.
+ignore = ["B905"]

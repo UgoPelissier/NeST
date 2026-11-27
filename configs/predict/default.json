@@ -1,0 +1,9 @@
+{
+  "_comment": "Every predict option with its default value (required options get an example). Copy this file, keep the keys you change, and run: python -m nest.inference.predict --config my_config.json",
+  "ckpt": "runs/2d_profile/best.pt",
+  "data": "data/2d_profile/valid",
+  "out": "predictions",
+  "write_vtu": false,
+  "amp": "none",
+  "device": null
+}

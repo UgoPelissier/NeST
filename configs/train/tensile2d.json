@@ -1,0 +1,26 @@
+{
+  "_comment": "PLAID Tensile2d (plane strain, non-linear material; inputs: geometry + load P + material parameters p1..p5 -> U1, U2, sig11, sig22, sig12), converted by configs/plaid/tensile2d.json into data/tensile2d/{train,valid,test,OOD}. The output scalars of the benchmark are derived from the predicted fields (exactly as in the data: max von Mises over the mesh, max U2 and sig22 on the loaded top edge), and scored on the validation split with the fields. q (cumulated plastic strain) is not scored: not a target.",
+  "train": "data/tensile2d/train",
+  "val": "data/tensile2d/valid",
+  "out": "runs/tensile2d",
+  "targets": ["U1", "U2", "sig11", "sig22", "sig12"],
+  "scalars": ["P", "p1", "p2", "p3", "p4", "p5"],
+  "scalar_cond": "concat",
+  "out_scalars": {
+    "max_von_mises": {"of": "von_mises"},
+    "max_U2_top": {"of": "U2", "on": ["loaded"]},
+    "max_sig22_top": {"of": "sig22", "on": ["loaded"]}
+  },
+  "zero_on": {"U1": ["fixed"], "U2": ["roller", "fixed"]},
+  "dim": 256,
+  "depth": 8,
+  "n_heads": 8,
+  "batch_size": 2,
+  "global_every": 2,
+  "n_slices": 64,
+  "lr": 0.0005,
+  "warmup_steps": 500,
+  "epochs": 500,
+  "amp": "bf16",
+  "val_vtu_every": 25
+}

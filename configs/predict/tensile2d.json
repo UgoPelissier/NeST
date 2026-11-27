@@ -1,0 +1,9 @@
+{
+  "_comment": "Scores the Tensile2d model on its validation split (fields and output scalars, total_error as in the benchmark). Run: python -m nest.inference.predict --config configs/predict/tensile2d.json",
+  "ckpt": "runs/tensile2d/best.pt",
+  "data": "data/tensile2d/valid",
+  "out": "predictions/tensile2d_valid",
+  "write_vtu": false,
+  "amp": "none",
+  "device": null
+}

@@ -1,0 +1,8 @@
+{
+  "_comment": "PLAID 2D_profile (Hugging Face PLAID-datasets/2D_profile, downloaded with huggingface_hub.snapshot_download) -> data/2d_profile/{train,valid,test}. Run: python -m nest.preprocessing.plaid_dataset --config configs/plaid/2d_profile.json",
+  "src": "dataset/2D_profile",
+  "dst": "data/2d_profile",
+  "val_fraction": 0.1,
+  "seed": 0,
+  "workers": 8
+}

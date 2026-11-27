@@ -1,0 +1,11 @@
+{
+  "_comment": "The Tensile2d submission: the 200 samples of the test split, in the order of the dataset card; per sample the 5 scored fields (float64 [N]) and the 3 scored output scalars (floats, derived from the fields; see the train config's out_scalars). For a rehearsal on the validation split: --data data/tensile2d/valid --out submissions/tensile2d_valid.pkl --expect 50. Run: python -m nest.inference.submission --config configs/submission/tensile2d.json",
+  "ckpt": "runs/tensile2d/best.pt",
+  "data": "data/tensile2d/test",
+  "out": "submissions/tensile2d_test.pkl",
+  "fields": ["U1", "U2", "sig11", "sig22", "sig12"],
+  "scalars": ["max_von_mises", "max_U2_top", "max_sig22_top"],
+  "expect": 200,
+  "amp": "none",
+  "device": null
+}

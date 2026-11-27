@@ -1,0 +1,14 @@
+{
+  "_comment": "PLAID Tensile2d (Hugging Face PLAID-datasets/Tensile2d: 2D quasistatic non-linear structural mechanics, plane strain; inputs: geometry + scalars P, p1..p5) -> data/tensile2d/{train,valid,test,OOD}. Bottom: U2 = 0 (roller), BottomLeft: U1 = U2 = 0 (fixed), Top: the load P (loaded), notched sides: free. Run: python -m nest.preprocessing.plaid_dataset --config configs/plaid/tensile2d.json",
+  "src": "dataset/Tensile2d",
+  "dst": "data/tensile2d",
+  "val_fraction": 0.1,
+  "seed": 0,
+  "train_split": "train_500",
+  "test_splits": ["test", "OOD"],
+  "bc_node_types": {"Bottom": "roller", "Top": "loaded", "BottomLeft": "fixed"},
+  "free_node_type": "free",
+  "wall": "free",
+  "no_arclength": true,
+  "workers": 8
+}

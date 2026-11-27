@@ -1,0 +1,10 @@
+.claude/
+.pytest_cache/
+
+copy.sh
+job.sh
+__pycache__/
+*.egg-info/
+build/
+junit-*.xml
+.ruff_cache/

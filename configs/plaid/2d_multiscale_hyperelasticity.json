@@ -1,0 +1,14 @@
+{
+  "_comment": "PLAID 2D_Multiscale_Hyperelasticity (Hugging Face PLAID-datasets/2D_Multiscale_Hyperelasticity: a periodic unit cell with 5 to 8 holes, finite strain compressible hyperelasticity, P1 triangles; inputs: geometry + the macroscopic C11, C12, C22) -> data/2d_mshe/{train,valid,DOE_test}. Ext_bound: the periodic outer boundary, Holes: the traction-free hole boundaries (the wall of the geometry features: distance and normal to the closest hole). u = L X + a periodic fluctuation, L L^T = C (lower Cholesky; checked on every labelled sample): L X is written as the baseline of u1, u2. Run: python -m nest.preprocessing.plaid_dataset --config configs/plaid/2d_multiscale_hyperelasticity.json",
+  "src": "dataset/2D_Multiscale_Hyperelasticity",
+  "dst": "data/2d_mshe",
+  "val_fraction": 0.1,
+  "seed": 0,
+  "train_split": "DOE_train",
+  "test_splits": ["DOE_test"],
+  "bc_node_types": {"Ext_bound": "periodic", "Holes": "free"},
+  "wall": "Holes",
+  "no_arclength": true,
+  "macro_displacement": {"fields": ["u1", "u2"], "scalars": ["C11", "C12", "C22"]},
+  "workers": 8
+}

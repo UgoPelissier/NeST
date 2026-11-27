@@ -1,0 +1,35 @@
+{
+  "_comment": "PLAID 2D_profile (steady RANS, geometry -> Mach, Pressure, Velocity-x, Velocity-y), converted by configs/plaid/2d_profile.json into data/2d_profile/{train,valid,test}.",
+  "train": "data/2d_profile/train",
+  "val": "data/2d_profile/valid",
+  "out": "runs/2d_profile",
+  "targets": [
+    "Mach",
+    "Pressure",
+    "Velocity-x",
+    "Velocity-y"
+  ],
+  "dim": 256,
+  "depth": 8,
+  "n_heads": 8,
+  "batch_size": 2,
+  "global_every": 2,
+  "n_slices": 64,
+  "zero_on": {
+    "Mach": [
+      "airfoil"
+    ],
+    "Velocity-x": [
+      "airfoil"
+    ],
+    "Velocity-y": [
+      "airfoil"
+    ]
+  },
+  "grad_checkpoint": false,
+  "lr": 0.0005,
+  "warmup_steps": 500,
+  "epochs": 1000,
+  "amp": "bf16",
+  "val_vtu_every": 10
+}

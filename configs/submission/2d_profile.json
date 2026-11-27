@@ -1,0 +1,7 @@
+{
+  "_comment": "The file to upload to PLAIDcompetitions/2DprofileBenchmark (100 test samples). Rehearsal with scores: --data data/2d_profile/valid --out submissions/2d_profile_valid.pkl --expect 30.",
+  "ckpt": "runs/2d_profile/best.pt",
+  "data": "data/2d_profile/test",
+  "out": "submissions/2d_profile_test.pkl",
+  "expect": 100
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "The 2D_Multiscale_Hyperelasticity submission (PLAIDcompetitions/2DMultiscaleHyperelasticityBenchmark): the 376 samples of the DOE_test split, in the order of the dataset card; per sample the 7 fields (float64 [N]) and effective_energy (a float). For a rehearsal on the validation split: --data data/2d_mshe/valid --out submissions/2d_mshe_valid.pkl --expect 76. Run: python -m nest.inference.submission --config configs/submission/2d_multiscale_hyperelasticity.json",
+  "ckpt": "runs/2d_mshe/best.pt",
+  "data": "data/2d_mshe/DOE_test",
+  "out": "submissions/2d_mshe_test.pkl",
+  "fields": ["u1", "u2", "P11", "P12", "P22", "P21", "psi"],
+  "scalars": ["effective_energy"],
+  "expect": 376,
+  "amp": "none",
+  "device": null
+}
